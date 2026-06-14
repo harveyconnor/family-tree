@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "family-tree",
+  "compatibility_date": "2026-06-01",
+  // Static-only Worker: no `main` script, just the exported site in ./out.
+  // (Run `npm run build` first — Next emits the static export there.)
+  "assets": {
+    "directory": "./out",
+    // Next exports folder-style URLs (trailingSlash: true) → serve /path/ → /path/index.html
+    "html_handling": "auto-trailing-slash",
+    // Serve the generated 404 page for unknown routes.
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

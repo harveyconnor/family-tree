@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+   Theme — warm, archival "paper & ink", refreshed for a calmer, more modern
+   feel. Font family vars are injected by next/font in app/layout.tsx.
+   -------------------------------------------------------------------------- */
+@theme {
+  --color-paper: #f1ece1;
+  --color-paper-2: #e9e2d4;
+  --color-card: #fbf8f1;
+  --color-ink: #2a2521;
+  --color-ink-soft: #7c7164;
+  --color-line: #ddd2bf;
+  --color-accent: #9c5b34;
+  --color-accent-soft: #f0e3d6;
+
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-card: 0 1px 2px rgba(42, 37, 33, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.6) inset;
+}
+
+html,
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  /* faint paper grain */
+  background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(0, 0, 0, 0.016) 1px,
+      transparent 0
+    );
+  background-size: 4px 4px;
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Subtle reveal when a branch expands. */
+@keyframes branch-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.branch-in {
+  animation: branch-in 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
